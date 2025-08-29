@@ -1,0 +1,18 @@
+@model MVCBartenderApplication.Models.Order
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 text-center" style="background-color:#FFE4EB; border-radius:12px;">
+                <h2 class="card-title mb-4" style="color:#9B0D45;">✅ Order Confirmation</h2>
+
+                <p class="fs-5">Thank you, <strong>@Model.CustomerName</strong>!</p>
+                <p class="fs-5">You ordered: <strong>@(Model.Cocktail?.Name ?? "Unknown Cocktail")</strong></p>
+                <p class="fs-5">Status: <strong>@Model.Status</strong></p>
+
+                <a href="/Orders/Index" class="btn btn-primary btn-lg mt-3" style="background-color:#FF4D94; border:none;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+

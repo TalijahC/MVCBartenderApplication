@@ -1,0 +1,13 @@
+﻿@model MVCBartenderApplication.Models.ErrorViewModel
+
+<h1 class="text-danger">🍹 Oops! Something went wrong.</h1>
+
+@if (Model?.ShowRequestId ?? false)
+{
+    <p><strong>Error ID:</strong> <code>@Model.RequestId</code></p>
+}
+
+<p>
+    Please try again, or return to the 
+    <a asp-controller="Orders" asp-action="Index">Bartender Home</a>.
+</p>

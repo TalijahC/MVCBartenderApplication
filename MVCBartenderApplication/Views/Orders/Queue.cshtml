@@ -1,0 +1,70 @@
+@model IEnumerable<MVCBartenderApplication.Models.Order>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color:#9B0D45;">🍹 Order Queue (Bartender View)</h2>
+
+    <div class="card shadow-sm p-4" style="background-color:#FFE4EB; border-radius:12px;">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Cocktail</th>
+                        <th>Time Placed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td>@o.Id</td>
+                            <td>@o.CustomerName</td>
+                            <td>@o.Cocktail?.Name</td>
+                            <td>@o.CreatedAt.ToString("g")</td>
+                            <td>@o.Status</td>
+
+                            
+                            <td class="d-flex justify-content-center gap-2 flex-wrap">
+                                
+                                <form method="post" asp-action="UpdateStatus" class="d-flex gap-2 mb-1">
+                                    <input type="hidden" name="id" value="@o.Id" />
+                                    <select name="status" class="form-select form-select-sm" style="min-width:110px;">
+                                        <option value="Pending" selected="@(o.Status == "Pending")">Pending</option>
+                                        <option value="In Progress" selected="@(o.Status == "In Progress")">In Progress</option>
+                                        <option value="Ready" selected="@(o.Status == "Ready")">Ready</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary btn-sm"
+                                            style="background-color:#FF4D94; border:none;">
+                                        Update
+                                    </button>
+                                </form>
+
+                            
+                                <form method="post" asp-action="DeleteOrder" class="mb-1">
+                                    <input type="hidden" name="id" value="@o.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm"
+                                            style="background-color:#FF85C1; border:none;">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-primary:hover {
+        background-color: #FF1A75 !important;
+    }
+
+    .btn-danger:hover {
+        background-color: #FF66A1 !important;
+    }
+</style>

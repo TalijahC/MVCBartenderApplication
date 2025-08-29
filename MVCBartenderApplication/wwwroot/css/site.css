@@ -1,0 +1,78 @@
+html {
+        font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+        html {
+            font-size: 16px;
+        }
+    }
+
+    /* Body and page setup */
+    html {
+        position: relative;
+        min-height: 100%;
+    }
+
+    body {
+        margin-bottom: 60px;
+        background-color: #FFD1DC; 
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    
+    .form-floating > .form-control-plaintext::placeholder, 
+    .form-floating > .form-control::placeholder {
+        color: var(--bs-secondary-color);
+        text-align: end;
+    }
+
+    .form-floating > .form-control-plaintext:focus::placeholder, 
+    .form-floating > .form-control:focus::placeholder {
+        text-align: start;
+    }
+
+    /* Cards */
+    .card-custom {
+        background-color: #FFE4EB; 
+        border: none; 
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .card-custom:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Card titles and text */
+    h1, .card-title {
+        color: #9B0D45; 
+    }
+
+    .card-text {
+        color: #5C1A3F; 
+    }
+
+    
+    .btn-primary {
+        background-color: #FF4D94; 
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #FF1A75; 
+    }
+
+    .btn-success {
+        background-color: #FF99C2; 
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-success:hover {
+        background-color: #FF66A1; 
+    }

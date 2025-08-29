@@ -1,0 +1,29 @@
+<div class="container mt-5 pastel-bg">
+    <h1 class="text-center mb-5">Welcome to the Bartender App 🍹</h1>
+
+    <div class="row text-center">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="card-title">Customer</h3>
+                    <p class="card-text text-muted">Browse the cocktail menu and place your order.</p>
+                    <a class="btn btn-primary btn-lg" asp-controller="Orders" asp-action="Menu">
+                        View Menu & Order
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="card-title">Bartender</h3>
+                    <p class="card-text text-muted">Check the order queue and manage drinks.</p>
+                    <a class="btn btn-success btn-lg" asp-controller="Orders" asp-action="Queue">
+                        View Order Queue
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
